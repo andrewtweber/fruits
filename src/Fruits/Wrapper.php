@@ -10,7 +10,7 @@ namespace Fruits;
  * @author andrew
  *
  * @method \mysqli_stmt|false prepare(string $query)
- * @method ?\mysqli_result query(string $query, int $result_mode = MYSQLI_STORE_RESULT)
+ * @method ?\mysqli_result query(string $query, int $result_mode = 0) $result_mode defaults to MYSQLI_STORE_RESULT (0)
  */
 class Wrapper
 {

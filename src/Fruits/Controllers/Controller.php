@@ -4,6 +4,7 @@ use function Fruits\base_path;
 use Fruits\Connection;
 use Fruits\Wrapper;
 use Jenssegers\Blade\Blade;
+use Jenssegers\Blade\Container;
 
 abstract class Controller
 {
@@ -33,7 +34,11 @@ abstract class Controller
      */
     public function view($path)
     {
-        $blade = new Blade([base_path() . '/resources/views'], base_path(). '/storage/cache');
+        // Illuminate 11's Blade engine resolves the compiler from the global
+        // container instance, which jenssegers/blade does not register itself
+        $container = new Container();
+        Container::setInstance($container);
+        $blade = new Blade([base_path() . '/resources/views'], base_path(). '/storage/cache', $container);
 
         $is_mobile = \Fruits\is_mobile();
 
